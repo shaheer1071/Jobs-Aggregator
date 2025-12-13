@@ -1,0 +1,26 @@
+# Environment variables
+.env
+app/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Logs
+*.log
+mcp.log
+
+# IDE
+.DS_Store
+.kiro/
+
+# Database
+*.db
+*.sqlite

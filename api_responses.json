@@ -1,0 +1,187 @@
+{
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/",
+      "description": "Health check endpoint",
+      "request": null,
+      "response": {
+        "status": "ok",
+        "message": "Backend is running"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "description": "Health check endpoint",
+      "request": null,
+      "response": {
+        "status": "healthy",
+        "mongodb": "connected"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat/test",
+      "description": "Test chat endpoint without scraping",
+      "request": {
+        "user_id": "test_user_123",
+        "message": "Hello, this is a test message"
+      },
+      "response": {
+        "message": "Test response for: Hello, this is a test message",
+        "jobs": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/jobs",
+      "description": "Query jobs from LinkedIn",
+      "request": {
+        "query": "Python developer in New York"
+      },
+      "response": {
+        "result": {
+          "jobs": [
+            {
+              "title": "Senior Python Developer",
+              "company": "Tech Corp",
+              "location": "New York, NY",
+              "description": "Looking for experienced Python developer...",
+              "url": "https://linkedin.com/jobs/123",
+              "posted_date": "2 days ago"
+            },
+            {
+              "title": "Python Software Engineer",
+              "company": "StartUp Inc",
+              "location": "New York, NY",
+              "description": "Join our team as a Python engineer...",
+              "url": "https://linkedin.com/jobs/456",
+              "posted_date": "1 week ago"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat",
+      "description": "Conversational chat endpoint that gathers user requirements",
+      "request": {
+        "user_id": "user_456",
+        "message": "I'm looking for a software engineer position",
+        "timestamp": "2025-12-09T10:30:00"
+      },
+      "response": {
+        "message": "Great! What type of software engineering role are you interested in? For example, backend, frontend, full-stack, or something else?",
+        "jobs": [],
+        "requirements_complete": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/chat",
+      "description": "Chat with complete requirements triggers job search",
+      "request": {
+        "user_id": "user_456",
+        "message": "I prefer remote work",
+        "timestamp": "2025-12-09T10:35:00"
+      },
+      "response": {
+        "message": "Perfect! I found 15 jobs matching your profile. Here they are:",
+        "jobs": [
+          {
+            "title": "Remote Backend Engineer",
+            "company": "Remote Tech",
+            "location": "Remote",
+            "description": "Work from anywhere...",
+            "url": "https://linkedin.com/jobs/789",
+            "posted_date": "3 days ago",
+            "from_user": "user_456"
+          }
+        ],
+        "requirements_complete": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/chat/history",
+      "description": "Get chat history for a specific user",
+      "request": {
+        "user_id": "user_456",
+        "limit": 10
+      },
+      "response": {
+        "history": [
+          {
+            "_id": "507f1f77bcf86cd799439011",
+            "user_id": "user_456",
+            "role": "user",
+            "message": "I'm looking for a software engineer position",
+            "timestamp": "2025-12-09T10:30:00"
+          },
+          {
+            "_id": "507f1f77bcf86cd799439012",
+            "user_id": "user_456",
+            "role": "assistant",
+            "message": "Great! What type of software engineering role are you interested in?",
+            "jobs": [],
+            "timestamp": null
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/jobs/user/{user_id}",
+      "description": "Get all jobs scraped for a specific user",
+      "request": {
+        "user_id": "user_456",
+        "limit": 50
+      },
+      "response": {
+        "user_id": "user_456",
+        "total_jobs": 15,
+        "jobs": [
+          {
+            "_id": "507f1f77bcf86cd799439013",
+            "title": "Remote Backend Engineer",
+            "company": "Remote Tech",
+            "location": "Remote",
+            "description": "Work from anywhere...",
+            "url": "https://linkedin.com/jobs/789",
+            "posted_date": "3 days ago",
+            "from_user": "user_456"
+          },
+          {
+            "_id": "507f1f77bcf86cd799439014",
+            "title": "Full Stack Developer",
+            "company": "Digital Agency",
+            "location": "Remote",
+            "description": "Build amazing products...",
+            "url": "https://linkedin.com/jobs/790",
+            "posted_date": "1 day ago",
+            "from_user": "user_456"
+          }
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/profile/{user_id}",
+      "description": "Get user profile",
+      "request": {
+        "user_id": "user_456"
+      },
+      "response": {
+        "_id": "507f1f77bcf86cd799439015",
+        "user_id": "user_456",
+        "job_preferences": "software engineer backend",
+        "location": "Remote",
+        "experience_level": "senior",
+        "skills": ["Python", "FastAPI", "MongoDB"],
+        "salary_expectations": "$120k-$150k"
+      }
+    }
+  ]
+}
